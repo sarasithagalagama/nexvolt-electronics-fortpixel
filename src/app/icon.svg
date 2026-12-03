@@ -1,5 +1,10 @@
-<svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect width="36" height="36" rx="8" fill="#0B0D10"/>
-  <path d="M5 27V9H10.5L21 22V9H26V27H20.5L10 14V27H5Z" fill="#F7F8FA"/>
-  <path d="M26 9H31L23.5 27H19.5L26 9Z" fill="#FF6B00"/>
+<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="64" height="64" rx="14" fill="#0B0D10"/>
+  <!-- Orange circuit lower-left & upper-right -->
+  <path d="M12 46H22L31 24H37L27 48C26.3 49.5 24.8 50 23 50H12V46Z" fill="#FF6B00"/>
+  <circle cx="10" cy="48" r="3.5" stroke="#FF6B00" stroke-width="2.5" fill="#0B0D10"/>
+  <path d="M52 18H42L33 40H27L37 16C37.7 14.5 39.2 14 41 14H52V18Z" fill="#FF6B00"/>
+  <circle cx="54" cy="16" r="3.5" stroke="#FF6B00" stroke-width="2.5" fill="#0B0D10"/>
+  <!-- White NV geometric ribbon -->
+  <path d="M14 42V18H21L34 38L43 18H50L37 46H31L18 26V42H14Z" fill="#F7F8FA"/>
 </svg>

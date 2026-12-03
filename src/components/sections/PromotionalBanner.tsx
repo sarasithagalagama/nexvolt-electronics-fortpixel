@@ -8,16 +8,16 @@ export function PromotionalBanner() {
   return (
     <section className="py-8 lg:py-12 bg-[#0B0D10]">
       <Container>
-        <div className="relative rounded-2xl overflow-hidden bg-[#15181D] border border-[#2A2E35] min-h-[340px] lg:min-h-[420px] flex items-center">
+        <div className="relative rounded-2xl overflow-hidden bg-[#15181D] border border-[#2A2E35] min-h-[260px] sm:min-h-[340px] lg:min-h-[420px] flex items-center">
           <div className="absolute inset-0">
             <SafeImage
               src="/images/campaigns/promo-banner.webp"
               alt="NEXVOLT seasonal technology campaign"
               fallbackLabel="NEXVOLT Promotional Campaign"
-              className="w-full h-full object-cover object-center"
+              className="w-full h-full object-cover object-center brightness-110"
             />
             <div
-              className="absolute inset-0 bg-gradient-to-r from-[#0B0D10] via-[#0B0D10]/85 to-transparent"
+              className="absolute inset-0 bg-gradient-to-r from-[#0B0D10]/95 via-[#0B0D10]/65 to-transparent"
               aria-hidden="true"
             />
           </div>

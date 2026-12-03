@@ -58,7 +58,7 @@ export function Header() {
   return (
     <header className="relative z-40 bg-[#0B0D10] border-b border-[#22262E]">
       <Container>
-        <div className="h-16 lg:h-[72px] flex items-center justify-between gap-4">
+        <div className="h-[62px] lg:h-[72px] flex items-center justify-between gap-2 sm:gap-4">
           {/* Left: Brand Wordmark */}
           <Link href="/" aria-label="NEXVOLT Home" className="shrink-0">
             <NexvoltLogo compact />

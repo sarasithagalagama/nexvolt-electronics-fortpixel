@@ -73,45 +73,45 @@ export function HeroSection() {
 
       {/* Mobile Hero (hidden on md+) */}
       <div className="md:hidden">
-        <div className="relative aspect-[3/4] w-full bg-[#101216]">
+        <div className="relative aspect-[4/5] w-full bg-[#15181D]">
           <SafeImage
             src="/images/hero/hero-mobile.webp"
             alt="NEXVOLT flagship devices"
             fallbackLabel="NEXVOLT Mobile Hero Campaign"
             priority
-            className="w-full h-full object-cover"
+            className="w-full h-full object-cover object-center brightness-110"
           />
           <div
-            className="absolute inset-0 bg-gradient-to-t from-[#0B0D10] via-[#0B0D10]/40 to-transparent"
+            className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0B0D10] to-transparent"
             aria-hidden="true"
           />
         </div>
-        <Container className="relative -mt-24 z-10 pb-10 space-y-4">
+        <div className="px-4 pt-3 pb-7 space-y-3 bg-[#0B0D10]">
           <span className="inline-block text-[11px] font-semibold tracking-[0.2em] uppercase text-[#FF6B00]">
             ENGINEERED FOR WHAT&apos;S NEXT
           </span>
-          <h1 className="font-display font-bold tracking-tight leading-[1.04] text-4xl">
+          <h1 className="font-display font-extrabold tracking-tight leading-[1.05] text-[38px] sm:text-[44px]">
             <span className="block text-[#F7F8FA]">UPGRADE TO</span>
             <span className="block text-[#FF6B00]">NEXT GEN.</span>
           </h1>
           <p className="text-sm text-[#B8BFC8] leading-relaxed">
             Discover powerful technology designed to elevate the way you work, play and connect.
           </p>
-          <div className="flex flex-col sm:flex-row gap-2.5 pt-1">
+          <div className="flex flex-col gap-2 pt-1">
             <Link
               href="/shop"
-              className="inline-flex items-center justify-center gap-2 bg-[#FF6B00] hover:bg-[#D95400] text-[#0B0D10] font-bold text-sm px-5 py-3 rounded-xl transition-colors"
+              className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 bg-[#FF6B00] hover:bg-[#D95400] text-[#0B0D10] font-bold text-sm px-5 py-3 rounded-xl transition-colors"
             >
               Explore Technology <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
               href="/new-arrivals"
-              className="inline-flex items-center justify-center gap-2 bg-[#15181D] border border-[#30343B] text-[#F7F8FA] font-semibold text-sm px-5 py-3 rounded-xl transition-colors"
+              className="w-full inline-flex items-center justify-center gap-2 bg-[#15181D] border border-[#30343B] text-[#F7F8FA] font-semibold text-xs px-5 py-2.5 rounded-xl transition-colors"
             >
               Shop New Arrivals
             </Link>
           </div>
-        </Container>
+        </div>
       </div>
     </section>
   );

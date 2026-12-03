@@ -45,7 +45,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${spaceGrotesk.variable} ${manrope.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${spaceGrotesk.variable} ${manrope.variable}`}>
       <body className="min-h-screen flex flex-col bg-[#0B0D10] text-[#F7F8FA] antialiased">
         <AnnouncementBar />
         <Header />

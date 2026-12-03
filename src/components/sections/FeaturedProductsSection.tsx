@@ -40,13 +40,13 @@ export function FeaturedProductsSection() {
             </h2>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex items-center gap-2 overflow-x-auto pb-1 -mx-1 px-1">
             {TABS.map((tab) => (
               <button
                 key={tab.key}
                 type="button"
                 onClick={() => setActiveTab(tab.key)}
-                className={`px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors ${
+                className={`px-3.5 py-2.5 min-h-[40px] rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 transition-colors ${
                   activeTab === tab.key
                     ? "bg-[#FF6B00] text-[#0B0D10]"
                     : "bg-[#15181D] text-[#B8BFC8] hover:text-[#F7F8FA] border border-[#2A2E35]"
@@ -57,7 +57,7 @@ export function FeaturedProductsSection() {
             ))}
             <Link
               href="/shop"
-              className="ml-2 text-xs sm:text-sm font-semibold text-[#B8BFC8] hover:text-[#FF6B00] inline-flex items-center gap-1"
+              className="ml-1 text-xs sm:text-sm font-semibold text-[#B8BFC8] hover:text-[#FF6B00] inline-flex items-center gap-1 whitespace-nowrap shrink-0"
             >
               View all <ArrowRight className="w-4 h-4" />
             </Link>

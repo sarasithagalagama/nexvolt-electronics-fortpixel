@@ -128,12 +128,12 @@ export function ProductCard({ product }: ProductCardProps) {
 
         <Link
           href={`/shop/${product.slug}`}
-          className="mt-1 font-display font-semibold text-sm sm:text-base text-[#F7F8FA] hover:text-[#FF6B00] transition-colors line-clamp-1"
+          className="mt-1 font-display font-semibold text-[13px] sm:text-base text-[#F7F8FA] hover:text-[#FF6B00] transition-colors line-clamp-1"
         >
           {product.name}
         </Link>
 
-        <p className="mt-1 text-xs text-[#9CA3AF] line-clamp-2 flex-1">
+        <p className="mt-1 text-[11px] sm:text-xs text-[#B8BFC8] line-clamp-2 flex-1">
           {product.shortDescription}
         </p>
 

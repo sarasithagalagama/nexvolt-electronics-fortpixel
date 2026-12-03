@@ -2,10 +2,44 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Check, ChevronDown } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { NexvoltLogo } from "@/components/brand/NexvoltLogo";
 import { CATEGORIES } from "@/data/categories";
+
+function FooterAccordion({
+  title,
+  children,
+}: {
+  title: string;
+  children: React.ReactNode;
+}) {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <div className="border-b border-[#22262E] md:border-none">
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        aria-expanded={open}
+        className="w-full py-3.5 md:hidden flex items-center justify-between text-xs font-semibold tracking-widest uppercase text-[#F7F8FA]"
+      >
+        <span>{title}</span>
+        <ChevronDown
+          className={`w-4 h-4 text-[#FF6B00] transition-transform ${
+            open ? "rotate-180" : ""
+          }`}
+        />
+      </button>
+      <h3 className="hidden md:block text-xs font-semibold tracking-widest uppercase text-[#F7F8FA] mb-4">
+        {title}
+      </h3>
+      <div className={`${open ? "block pb-4" : "hidden"} md:block`}>
+        {children}
+      </div>
+    </div>
+  );
+}
 
 export function Footer() {
   const [email, setEmail] = useState("");
@@ -20,10 +54,10 @@ export function Footer() {
 
   return (
     <footer className="bg-[#08090C] border-t border-[#22262E] text-[#B8BFC8]">
-      <Container className="py-14 lg:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
+      <Container className="py-10 lg:py-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6 lg:gap-8">
           {/* Brand Column */}
-          <div className="lg:col-span-4 space-y-4">
+          <div className="lg:col-span-4 space-y-3 pb-2 md:pb-0">
             <NexvoltLogo showTagline />
             <p className="text-sm text-[#9CA3AF] max-w-sm leading-relaxed">
               Precision-engineered consumer electronics, technical comparison tools, and modular
@@ -36,109 +70,106 @@ export function Footer() {
 
           {/* Shop Categories */}
           <div className="lg:col-span-2">
-            <h3 className="text-xs font-semibold tracking-widest uppercase text-[#F7F8FA] mb-4">
-              Shop
-            </h3>
-            <ul className="space-y-2.5 text-sm">
-              {CATEGORIES.slice(0, 6).map((cat) => (
-                <li key={cat.slug}>
-                  <Link
-                    href={`/categories/${cat.slug}`}
-                    className="hover:text-[#FF6B00] transition-colors"
-                  >
-                    {cat.name}
+            <FooterAccordion title="Shop">
+              <ul className="space-y-2.5 text-sm">
+                {CATEGORIES.slice(0, 6).map((cat) => (
+                  <li key={cat.slug}>
+                    <Link
+                      href={`/categories/${cat.slug}`}
+                      className="hover:text-[#FF6B00] transition-colors"
+                    >
+                      {cat.name}
+                    </Link>
+                  </li>
+                ))}
+                <li>
+                  <Link href="/deals" className="text-[#FF6B00] hover:text-[#FF9A4D] transition-colors">
+                    Deals &amp; Offers
                   </Link>
                 </li>
-              ))}
-              <li>
-                <Link href="/deals" className="text-[#FF6B00] hover:text-[#FF9A4D] transition-colors">
-                  Deals &amp; Offers
-                </Link>
-              </li>
-            </ul>
+              </ul>
+            </FooterAccordion>
           </div>
 
           {/* Platform Tools */}
           <div className="lg:col-span-2">
-            <h3 className="text-xs font-semibold tracking-widest uppercase text-[#F7F8FA] mb-4">
-              Tools &amp; Account
-            </h3>
-            <ul className="space-y-2.5 text-sm">
-              <li>
-                <Link href="/compare" className="hover:text-[#FF6B00] transition-colors">
-                  Product Comparison
-                </Link>
-              </li>
-              <li>
-                <Link href="/compatibility" className="hover:text-[#FF6B00] transition-colors">
-                  Compatibility Checker
-                </Link>
-              </li>
-              <li>
-                <Link href="/build-your-setup" className="hover:text-[#FF6B00] transition-colors">
-                  Build Your Setup
-                </Link>
-              </li>
-              <li>
-                <Link href="/wishlist" className="hover:text-[#FF6B00] transition-colors">
-                  Wishlist
-                </Link>
-              </li>
-              <li>
-                <Link href="/cart" className="hover:text-[#FF6B00] transition-colors">
-                  Shopping Cart
-                </Link>
-              </li>
-              <li>
-                <Link href="/journal" className="hover:text-[#FF6B00] transition-colors">
-                  Technology Journal
-                </Link>
-              </li>
-            </ul>
+            <FooterAccordion title="Tools & Features">
+              <ul className="space-y-2.5 text-sm">
+                <li>
+                  <Link href="/compare" className="hover:text-[#FF6B00] transition-colors">
+                    Product Comparison
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/compatibility" className="hover:text-[#FF6B00] transition-colors">
+                    Compatibility Checker
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/build-your-setup" className="hover:text-[#FF6B00] transition-colors">
+                    Build Your Setup
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/wishlist" className="hover:text-[#FF6B00] transition-colors">
+                    Wishlist
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/cart" className="hover:text-[#FF6B00] transition-colors">
+                    Shopping Cart
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/journal" className="hover:text-[#FF6B00] transition-colors">
+                    Technology Journal
+                  </Link>
+                </li>
+              </ul>
+            </FooterAccordion>
           </div>
 
           {/* Customer Information */}
           <div className="lg:col-span-2">
-            <h3 className="text-xs font-semibold tracking-widest uppercase text-[#F7F8FA] mb-4">
-              Information
-            </h3>
-            <ul className="space-y-2.5 text-sm">
-              <li>
-                <Link href="/about" className="hover:text-[#FF6B00] transition-colors">
-                  About NEXVOLT
-                </Link>
-              </li>
-              <li>
-                <Link href="/support" className="hover:text-[#FF6B00] transition-colors">
-                  Support
-                </Link>
-              </li>
-              <li>
-                <Link href="/faq" className="hover:text-[#FF6B00] transition-colors">
-                  FAQ
-                </Link>
-              </li>
-              <li>
-                <Link href="/shipping-returns" className="hover:text-[#FF6B00] transition-colors">
-                  Shipping &amp; Returns
-                </Link>
-              </li>
-              <li>
-                <Link href="/warranty-information" className="hover:text-[#FF6B00] transition-colors">
-                  Warranty Information
-                </Link>
-              </li>
-              <li>
-                <Link href="/contact" className="hover:text-[#FF6B00] transition-colors">
-                  Contact
-                </Link>
-              </li>
-            </ul>
+            <FooterAccordion title="Information">
+              <ul className="space-y-2.5 text-sm">
+                <li>
+                  <Link href="/about" className="hover:text-[#FF6B00] transition-colors">
+                    About NEXVOLT
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/support" className="hover:text-[#FF6B00] transition-colors">
+                    Support
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/faq" className="hover:text-[#FF6B00] transition-colors">
+                    FAQ
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/shipping-returns" className="hover:text-[#FF6B00] transition-colors">
+                    Shipping &amp; Returns
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/warranty-information" className="hover:text-[#FF6B00] transition-colors">
+                    Warranty Information
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/contact" className="hover:text-[#FF6B00] transition-colors">
+                    Contact
+                  </Link>
+                </li>
+              </ul>
+            </FooterAccordion>
           </div>
 
           {/* Newsletter */}
-          <div className="lg:col-span-2">
-            <h3 className="text-xs font-semibold tracking-widest uppercase text-[#F7F8FA] mb-4">
+          <div className="lg:col-span-2 pt-2 md:pt-0">
+            <h3 className="text-xs font-semibold tracking-widest uppercase text-[#F7F8FA] mb-3">
               Stay Connected
             </h3>
             <p className="text-xs text-[#9CA3AF] mb-3 leading-relaxed">
@@ -178,7 +209,7 @@ export function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-12 pt-6 border-t border-[#22262E] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#9CA3AF]">
+        <div className="mt-10 pt-6 border-t border-[#22262E] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#9CA3AF]">
           <div className="flex flex-wrap items-center gap-4">
             <span>&copy; {new Date().getFullYear()} NEXVOLT.</span>
             <Link href="/privacy" className="hover:text-[#F7F8FA]">
