@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+:root {
+  --nv-onyx: #0b0d10;
+  --nv-graphite: #15181d;
+  --nv-elevated: #20242a;
+  --nv-orange: #ff6b00;
+  --nv-orange-dark: #d95400;
+  --nv-orange-soft: #ff9a4d;
+  --nv-silver: #b8bfc8;
+  --nv-white: #f7f8fa;
+  --nv-muted: #9ca3af;
+  --nv-border: #30343b;
+}
+
+@theme inline {
+  --color-onyx: var(--nv-onyx);
+  --color-graphite: var(--nv-graphite);
+  --color-elevated: var(--nv-elevated);
+  --color-orange-accent: var(--nv-orange);
+  --color-orange-dark: var(--nv-orange-dark);
+  --color-orange-soft: var(--nv-orange-soft);
+  --color-silver: var(--nv-silver);
+  --color-primary-white: var(--nv-white);
+  --color-muted-text: var(--nv-muted);
+  --color-border-subtle: var(--nv-border);
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: #0b0d10;
+  color: #f7f8fa;
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  background-color: #0b0d10;
+  color: #f7f8fa;
+  font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Custom scrollbar for dark retail UI */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0b0d10;
+}
+::-webkit-scrollbar-thumb {
+  background: #30343b;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ff6b00;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
